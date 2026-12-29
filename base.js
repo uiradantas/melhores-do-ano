@@ -96,7 +96,7 @@ function telas(){
 }
 
 /* ---------- Apps Script ---------- */
-const API=window.MA_API||'__API__';
+const API=window.MA_API||'https://script.google.com/macros/s/AKfycbzc2s0OBogWUc5_Uo93PsK0YlXn77mq1hlc2pz7fnUv8yxdAWiXcisX4-9Rpad-AivZ6Q/exec';
 const mem={}, store={get(k){try{return localStorage.getItem(k)}catch{return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch{mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch{delete mem[k]}}};
 async function pede(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await(await fetch(u,{...o,signal:c.signal})).json()}finally{clearTimeout(t)}}
 const ler=(p={})=>pede(API+'?'+new URLSearchParams({...p,_:Date.now()}),{},15000);
