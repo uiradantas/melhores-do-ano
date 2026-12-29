@@ -9,6 +9,8 @@ const CACHE = CacheService.getScriptCache();
 const IDS = ['baiao','caixa','post','fim','guanxi','marca','clt','cracha','junim','dede','toinha','notme','dupla','perrengue','dize','memoria','master'];
 const MODOS = ['todas', 'telao', 'fechada'];
 const MAX_VOTANTES = 2500;
+const QTD = { junim: 1, memoria: 4 }; // quantos indicados vêm do conteudo.json (os outros têm 3)
+function existe_(txt, id, i) { return txt[id] ? !!txt[id].noms[i] : i < (QTD[id] || 3); }
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function get_(k, d) { const v = P.getProperty(k); return v ? JSON.parse(v) : d; }
@@ -102,20 +104,21 @@ function doPost(e) {
 
 function votar_(b) {
   if (!/^[a-f0-9]{24}$/.test(String(b.vid || ''))) return { erro: 'aparelho' };
-  const st = publico_().st;
+  const pub = publico_(), st = pub.st;
   if (b.ep !== st.ep) return { erro: 'temporada', st: st };
   const k = 'v_' + b.vid, meu = get_(k, null) || {}, novo = !Object.keys(meu).length;
   const quer = b.v || {}, fora = []; let mudou = false;
   IDS.forEach(id => {
     if (!tem_(quer, id)) return;
+    if (quer[id] === null) { if (tem_(meu, id) && aberta_(st, id)) { delete meu[id]; mudou = true; } return; } // tira o voto
     const i = Number(quer[id]);
-    if (i !== Math.floor(i) || i < 0 || i > 5) return;
+    if (i !== Math.floor(i) || i < 0 || i > 5 || !existe_(pub.txt, id, i)) return;
     if (meu[id] === i) return;
     if (!aberta_(st, id)) { fora.push(id); return; }
     meu[id] = i; mudou = true;
   });
   if (novo && mudou && apurar_().gente >= MAX_VOTANTES) return { erro: 'cheio' };
-  if (mudou) put_(k, meu);
+  if (mudou) { if (Object.keys(meu).length) put_(k, meu); else P.deleteProperty(k); }
   return { ok: true, v: meu, fora: fora };
 }
 
