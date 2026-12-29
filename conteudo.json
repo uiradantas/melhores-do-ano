@@ -1,0 +1,334 @@
+{
+ "awards": {
+  "baiao": {
+   "call": "A culinária chinesa tem mais de cinco mil anos de história. Este prêmio vai pra quem olhou pra tudo isso e perguntou se tinha farofa.",
+   "noms": [
+    "Arlan | Que todo dia tentava achar uma comida que prestasse",
+    "Renata | Que queria almoçar no Latina ou Wagas todo dia",
+    "Juvenal | Que ficou mufino e sem esperanças"
+   ]
+  },
+  "caixa": {
+   "call": "Eles foram em missão cultural e voltaram em missão logística.",
+   "noms": [
+    "Uirá | Que não deixava o Taobao do Raif em paz",
+    "Renata e Luana | Que de tanto ir no Fake Market, viraram amigas da vendedora",
+    "Juracy | Que fez a linha muambeiro de moletom"
+   ]
+  },
+  "clt": {
+   "call": "Atravessaram o planeta pra conhecer uma tomada nova, uma mesa e um notebook.",
+   "noms": [
+    "Arlan | Que mal saía do hotel",
+    "Denor | Que nunca ia pros rolês",
+    "Claudinha | A maior funcionária dessa comitiva"
+   ]
+  },
+  "dize": {
+   "call": "Confúcio deixou ensinamentos que atravessaram milênios. A nossa delegação também deixou os dela.",
+   "noms": [
+    "NIHAO NIHAO PEGA NO MEU PAU",
+    "MAS, AMIGA, É GUTI",
+    "NEM CAIU NEM CONFIRMOU"
+   ]
+  },
+  "dupla": {
+   "call": "Ninguém atravessa o mundo sozinho. Uns levam um amigo. Outros levam um banner.",
+   "noms": [
+    "Arlan e o joelho da Tereza",
+    "Marisa e o amor platônico da Arbor",
+    "Raif e o banner do BNDES"
+   ]
+  },
+  "fim": {
+   "call": "Toda noite tem uma hora em que o corpo pede cama. Os indicados não conhecem essa hora.",
+   "noms": [
+    "Luana | Sommelier de whisky chinês",
+    "Marisa | Sendo de graça, é dentro",
+    "Juvenal | Todo dia uma nova cerveja da Toinha"
+   ]
+  },
+  "guanxi": {
+   "call": "Guanxi é a arte chinesa de cultivar relações e fazer trocas profundas.",
+   "noms": [
+    "Raquel | E o fotógrafo do MINC",
+    "Juracy | Que conheceu a fundo a gastronomia chinesa",
+    "Rodrigo | Comedor de cu de urso russo"
+   ]
+  },
+  "marca": {
+   "call": "Onde você via uma paisagem, eles viam a chance de botar um banner",
+   "noms": [
+    "Renata | Maníaca das marcas",
+    "Uirá e Arlan | Entregando mais vídeos do que o combinado",
+    "Rayane | Que bateu todas as fotinhas de presskit sem nem precisar pedir"
+   ]
+  },
+  "master": {
+   "call": "Uma pessoa que resume a viagem inteira: o brilho, o cansaço e a total falta de condições.",
+   "noms": [
+    "Marisa | Rainha soberana de todas as missões",
+    "Raquel | A boca de confusão da última missão",
+    "Raif | O príncipe Gutí"
+   ]
+  },
+  "notme": {
+   "call": "Premiação para quem hablou much better",
+   "noms": [
+    "Marisa | Not me Not you, how much make me?",
+    "Raquel | Que tudo respondia com Nihao",
+    "Arlan | “Keep calm” para o policial"
+   ]
+  },
+  "post": {
+   "call": "Se não postou, não aconteceu. E com essas três pessoas, aconteceu tudo.",
+   "noms": [
+    "Marisa | Que não trabalhava",
+    "Arlan | Que postava conteúdo chique",
+    "Renata | Que postava até as humilhações"
+   ]
+  },
+  "toinha": {
+   "call": "",
+   "noms": [
+    "Arlan | Que jantava Toinha",
+    "Ana Bia | Provava pensando no Léo",
+    "Rodrigo | Comia por esporte"
+   ]
+  }
+ },
+ "photos": {
+  "arlan-que-todo-dia-tentava-achar-uma-comida-que-prestasse": {
+   "asset": "2ad944c2.jpg",
+   "kind": "image"
+  },
+  "renata-que-queria-almocar-no-latina-ou-wagas-todo-dia": {
+   "asset": "b89c6caa.jpg",
+   "kind": "image"
+  },
+  "juvenal-que-ficou-mufino-e-sem-esperancas": {
+   "asset": "3dc4d8d3.jpg",
+   "kind": "image"
+  },
+  "uira-que-nao-deixava-o-taobao-do-raif-em-paz": {
+   "asset": "1d7ab9aa.jpg",
+   "kind": "image"
+  },
+  "renata-e-luana-que-de-tanto-ir-no-fake-market-viraram-amigas-da-vendedora": {
+   "asset": "efd22bff.jpg",
+   "kind": "image"
+  },
+  "juracy-que-fez-a-linha-muambeiro-de-moletom": {
+   "asset": "f34bb6e7.jpg",
+   "kind": "image"
+  },
+  "marisa-que-nao-trabalhava": {
+   "asset": "7a8029f8.jpg",
+   "kind": "image"
+  },
+  "arlan-que-postava-conteudo-chique": {
+   "asset": "edf033b9.jpg",
+   "kind": "image"
+  },
+  "renata-que-postava-ate-as-humilhacoes": {
+   "asset": "fd649e18.jpg",
+   "kind": "image"
+  },
+  "luana-sommelier-de-whisky-chines": {
+   "asset": "78a405ad.jpg",
+   "kind": "image"
+  },
+  "marisa-sendo-de-graca-e-dentro": {
+   "asset": "bdee101f.jpg",
+   "kind": "image"
+  },
+  "juvenal-todo-dia-uma-nova-cerveja-da-toinha": {
+   "asset": "1cbafbdd.jpg",
+   "kind": "image"
+  },
+  "raquel-e-o-fotografo-do-minc": {
+   "asset": "d8d38266.jpg",
+   "kind": "image"
+  },
+  "juracy-que-conheceu-a-fundo-a-gastronomia-chinesa": {
+   "asset": "e5e664ab.jpg",
+   "kind": "image"
+  },
+  "rodrigo-comedor-de-cu-de-urso-russo": {
+   "asset": "0cd8afc5.jpg",
+   "kind": "image"
+  },
+  "renata-maniaca-das-marcas": {
+   "asset": "c061fb43.jpg",
+   "kind": "image"
+  },
+  "uira-e-arlan-entregando-mais-videos-do-que-o-combinado": {
+   "asset": "f270d980.jpg",
+   "kind": "image"
+  },
+  "rayane-que-bateu-todas-as-fotinhas-de-presskit-sem-nem-precisar-pedir": {
+   "asset": "baec5fd5.jpg",
+   "kind": "image"
+  },
+  "arlan-que-mal-saia-do-hotel": {
+   "asset": "fc902280.jpg",
+   "kind": "image"
+  },
+  "denor-que-nunca-ia-pros-roles": {
+   "asset": "c40f4339.jpg",
+   "kind": "image"
+  },
+  "claudinha-a-maior-funcionaria-dessa-comitiva": {
+   "asset": "f0d0a822.jpg",
+   "kind": "image"
+  },
+  "marisa": {
+   "asset": "7a8029f8.jpg",
+   "kind": "image"
+  },
+  "arlan": {
+   "asset": "edf033b9.jpg",
+   "kind": "image"
+  },
+  "marisa-not-me-not-you-how-much-make-me": {
+   "asset": "172e1995.jpg",
+   "kind": "image"
+  },
+  "raquel-que-tudo-respondia-com-nihao": {
+   "asset": "5f51f4da.jpg",
+   "kind": "image"
+  },
+  "arlan-keep-calm-para-o-policial": {
+   "asset": "029d96da.jpg",
+   "kind": "image"
+  },
+  "arlan-e-o-joelho-da-tereza": {
+   "asset": "adee319c.jpg",
+   "kind": "image"
+  },
+  "marisa-e-o-amor-platonico-da-arbor": {
+   "asset": "1a01c988.jpg",
+   "kind": "image"
+  },
+  "raif-e-o-banner-do-bndes": {
+   "asset": "94425f41.jpg",
+   "kind": "image"
+  },
+  "prisao-por-mandarim-errado": {
+   "asset": "3362e2fa.jpg",
+   "kind": "image"
+  },
+  "trilha-no-sol-quente-da-muralha": {
+   "asset": "164612e6.jpg",
+   "kind": "image"
+  },
+  "expulsao-das-salas-de-cinema": {
+   "asset": "77a9acdb.jpg",
+   "kind": "image"
+  },
+  "altas-aventuras-na-disney": {
+   "asset": "caae274c.mp4",
+   "kind": "video"
+  },
+  "aniversario-fake-da-ana-bia": {
+   "asset": "fe4f7010.jpg",
+   "kind": "image"
+  },
+  "karaoke-na-china": {
+   "asset": "d9b68966.mp4",
+   "kind": "video"
+  },
+  "marisa-rainha-soberana-de-todas-as-missoes": {
+   "asset": "7bca8d53.jpg",
+   "kind": "image"
+  },
+  "raquel-a-boca-de-confusao-da-ultima-missao": {
+   "asset": "fbc8eff7.jpg",
+   "kind": "image"
+  },
+  "raif-o-principe-guti": {
+   "asset": "825c2966.jpg",
+   "kind": "image"
+  }
+ },
+ "media": {
+  "memoria1": {
+   "award": "memoria",
+   "asset": "caae274c.mp4",
+   "kind": "video",
+   "order": 1
+  },
+  "memoria2": {
+   "award": "memoria",
+   "asset": "fe4f7010.jpg",
+   "kind": "image",
+   "order": 2
+  },
+  "memoria4": {
+   "award": "memoria",
+   "asset": "d9b68966.mp4",
+   "kind": "video",
+   "order": 4
+  },
+  "mmy9186w11": {
+   "award": "baiao",
+   "asset": "7a99d75b.mp4",
+   "kind": "video",
+   "order": 1
+  },
+  "mmy91ihms1": {
+   "award": "dupla",
+   "asset": "28219076.jpg",
+   "kind": "image",
+   "order": 1
+  },
+  "mmy91iiiv2": {
+   "award": "dupla",
+   "asset": "0c125009.jpg",
+   "kind": "image",
+   "order": 2
+  },
+  "mmy91ijd83": {
+   "award": "dupla",
+   "asset": "c6b4fc5c.jpg",
+   "kind": "image",
+   "order": 3
+  },
+  "mmy91qypm1": {
+   "award": "caixa",
+   "asset": "75939c28.jpg",
+   "kind": "image",
+   "order": 1
+  },
+  "mmy92e2k82": {
+   "award": "master",
+   "asset": "34f1db7c.mp4",
+   "kind": "video",
+   "order": 2
+  },
+  "mmy92kxzt1": {
+   "award": "perrengue",
+   "asset": "a92c21c6.mp4",
+   "kind": "video",
+   "order": 4
+  },
+  "mmy93ia451": {
+   "award": "post",
+   "asset": "7a33768f.mp4",
+   "kind": "video",
+   "order": 1
+  },
+  "mmy93tbxw1": {
+   "award": "guanxi",
+   "asset": "c73d2002.mp4",
+   "kind": "video",
+   "order": 1
+  },
+  "mmy94a48f1": {
+   "award": "fim",
+   "asset": "5b36c82d.mp4",
+   "kind": "video",
+   "order": 1
+  }
+ }
+}

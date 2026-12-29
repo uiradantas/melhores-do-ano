@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vota aí: Melhores do Ano</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1A4F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Space+Mono&display=swap">
+<style>
+:root{--n:#0A1A4F;--c:#FAF6E4;--b:#0033CC;--y:#F6C102;--g:#037A33;--k:#262626;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--n);color:var(--c);color-scheme:dark;font:400 17px/1.45 Archivo,system-ui,sans-serif;min-height:100dvh;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--n);display:flex;align-items:center;gap:12px;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top))}
+header b{flex:1;font-weight:600;letter-spacing:-.01em}
+header button{border:1px solid #4A5FA8;background:none;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;border-radius:4px}
+#barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:#22346F}#barra i{display:block;height:100%;background:var(--y);width:0;transition:width .4s}
+main{max-width:600px;margin:0 auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
+#vivo{display:flex;width:100%;align-items:center;gap:12px;text-align:left;border:0;background:var(--y);color:var(--k);padding:12px 16px;margin:12px 0 0;border-radius:4px;min-height:56px;line-height:1.25}
+#vivo span{flex:1}#vivo b{display:block}#vivo em{font-style:normal;font-weight:700;text-decoration:underline}
+.m{font-family:var(--mono);font-size:15px;line-height:1.5}
+.y{color:var(--y)}
+/* capa */
+.capa{min-height:calc(100dvh - 68px);display:grid;align-content:center;gap:18px;padding:12px 0 24px}
+.capa svg{width:min(66vw,300px);height:auto;justify-self:center}
+.capa h1{font-size:clamp(52px,17vw,88px);line-height:.92;letter-spacing:-.05em;font-weight:700}
+.go{display:block;width:100%;min-height:60px;border:0;background:var(--y);color:var(--k);font-weight:700;font-size:19px;border-radius:4px;padding:10px 20px}
+.go:active{transform:translateY(1px)}
+.go.vaz{background:none;border:2px solid #4A5FA8;color:var(--c)}
+/* categoria */
+.cab{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:end;padding:18px 0 18px}
+.cab svg{width:112px;height:112px}
+.cab h1{font-size:clamp(30px,9.4vw,44px);line-height:1;letter-spacing:-.04em;font-weight:700;margin-top:4px;overflow-wrap:break-word}
+.cab .call{grid-column:1/-1;font-size:16px;line-height:1.45;color:#D9DDEE}
+.ops{display:grid;gap:10px}
+.op{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;width:100%;min-height:112px;border:0;padding:0;text-align:left;background:var(--c);color:var(--k);border-radius:4px;overflow:hidden;box-shadow:0 0 0 0 var(--y);transition:box-shadow .15s}
+.op .f{align-self:stretch;position:relative;background:#E6DDBE;min-height:112px;overflow:hidden}
+.op .f svg,.op .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.op .t{padding:12px 16px;display:grid;gap:3px}
+.op strong{font-size:21px;line-height:1.12;letter-spacing:-.02em;font-weight:700;overflow-wrap:anywhere}
+.op .j{font-size:15px;line-height:1.35;color:#4A4A4A}
+.op .s{font-weight:700;font-size:15px;color:var(--b);display:none}
+.op.q{grid-template-columns:minmax(0,1fr);min-height:84px}.op.q .t{padding:16px 20px}
+.op[aria-pressed=true]{box-shadow:0 0 0 5px var(--y)}.op[aria-pressed=true] .s{display:block}
+.op:disabled{cursor:default}.op:disabled:not([aria-pressed=true]):not(.levou){opacity:.5}
+.levou{box-shadow:0 0 0 5px var(--y)}
+.av{margin-top:14px;min-height:24px}
+#pe{position:fixed;inset:auto 0 0;background:linear-gradient(#0A1A4F00,var(--n) 14%);padding:26px 20px max(16px,env(safe-area-inset-bottom))}
+#pe div{max-width:560px;margin:0 auto}
+/* lista */
+.lista{display:grid;gap:8px;margin-top:16px}
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:#12256A;border-radius:4px;padding:8px 14px 8px 8px;min-height:68px;line-height:1.25}
+.li svg{width:52px;height:52px}.li b{display:block;font-weight:600}.li small{font-size:14px;color:#C3CAE6}
+.li i{font-style:normal;font-weight:700;font-size:14px;color:var(--y)}
+.tit{font-size:40px;line-height:1;letter-spacing:-.04em;padding-top:20px}
+#av{position:fixed;left:20px;right:20px;bottom:calc(100px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:var(--c);color:var(--k);padding:14px 16px;border-radius:4px;font-weight:600;z-index:9}
+.entra{animation:e .35s cubic-bezier(.16,1,.3,1)}@keyframes e{from{opacity:0;transform:translateX(24px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header hidden><b>Melhores do Ano</b><button id="bLista"></button><div id="barra"><i></i></div></header>
+<main><button id="vivo" hidden></button><div id="tela"><p class="m" style="padding-top:40px">Carregando…</p></div></main>
+<div id="pe" hidden><div><button class="go" id="bProx"></button></div></div>
+<div id="av" role="status" hidden></div>
+<script src="pecas.js"></script>
+<script src="base.js"></script>
+<script>
+{
+const {$,esc,AW,A,noms,call,nm,jk,photo,thumb,svg,troph,fig,face,store,ler,enviar,laco,aberta,naTela,S}=MA;
+let st=null,tela='capa',V={},ep='',pend={},visto='';
+let vid=store.get('ma_vid');
+if(!/^[a-f0-9]{24}$/.test(vid||'')){vid=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('ma_vid',vid)}
+try{const o=JSON.parse(store.get('ma_votos'));if(o){V=o.v||{};ep=o.ep||'';pend=o.pend||{}}}catch{}
+const guarda=()=>store.set('ma_votos',JSON.stringify({v:V,ep,pend}));
+const feitos=()=>AW.filter(a=>a.id in V).length, abertas=()=>AW.filter(a=>aberta(st,a.id));
+const proxima=de=>{const l=abertas().filter(a=>!(a.id in V)&&a.id!==de);const i=AW.findIndex(a=>a.id===de);return (l.find(a=>AW.indexOf(a)>i)||l[0])?.id};
+const levou=id=>{const r=st.res[id];return r?noms(id)[r.i]:null};
+let tAv;const avisa=t=>{$('#av').textContent=t;$('#av').hidden=false;clearTimeout(tAv);tAv=setTimeout(()=>$('#av').hidden=true,3500)};
+
+/* ---------- envio: fica guardado no aparelho até o servidor confirmar ---------- */
+let mandando=false,denovo;
+async function manda(){
+  clearTimeout(denovo);if(mandando||!Object.keys(pend).length)return;mandando=true;const lote={...pend};
+  try{
+    const r=await enviar({op:'votar',vid,ep,v:lote});
+    if(r.erro==='temporada'){troca(r.st.ep)}
+    else if(r.erro==='cheio'){pend={};avisa('A votação encheu. Fala com a produção.')}
+    else if(r.erro)throw Error(r.erro);
+    else{
+      for(const k in lote)if(pend[k]===lote[k])delete pend[k];
+      if(r.fora.length){avisa('Essa categoria já fechou.');r.fora.forEach(k=>{if(k in r.v)V[k]=r.v[k];else delete V[k]})}
+      V={...r.v,...pend};guarda();
+    }
+    mandando=false;desenha();if(Object.keys(pend).length)manda();
+  }catch{mandando=false;desenha();denovo=setTimeout(manda,3000+Math.random()*2000)}
+}
+function troca(novo){V={};pend={};ep=novo;guarda();tela='capa';visto=''}
+function vota(id,i){if(!aberta(st,id))return avisa('Essa categoria já fechou.');V[id]=i;pend[id]=i;guarda();navigator.vibrate?.(12);desenha();manda()}
+
+/* ---------- telas ---------- */
+let ant='';
+function pinta(k,html,ganchos){if(html===ant)return;const outra=pinta.k!==k;pinta.k=k;ant=html;const t=$('#tela');t.innerHTML=html;t.className='';if(outra){void t.offsetWidth;t.className='entra';scrollTo(0,0)}ganchos?.(t)}
+function desenha(){
+  if(!st)return;
+  const n=feitos(),tot=AW.length,vivo=naTela(st);
+  document.querySelector('header').hidden=tela==='capa';$('#bLista').textContent=tela==='lista'?'Voltar':`${n} de ${tot}`;$('#bLista').setAttribute('aria-label',tela==='lista'?'Voltar':`${n} de ${tot} votadas. Ver todas as categorias`);
+  $('#barra i').style.width=n/tot*100+'%';
+  const mv=vivo&&aberta(st,vivo)&&!(vivo in V)&&tela!==vivo&&tela!=='capa';
+  $('#vivo').hidden=!mv;if(mv)$('#vivo').innerHTML=`<span>No telão agora<b>${esc(A[vivo].name)}</b></span><em>Votar</em>`;
+  $('#pe').hidden=true;
+  if(tela==='capa'){
+    const l=abertas(),fim=st.s==='encerramento'||st.s==='apagou-a-luz';
+    const tx=fim?'A cerimônia acabou. Dá pra ver quem levou.':l.length?st.modo==='telao'?'As categorias abrem uma por uma, junto com o telão.':`${tot} categorias, um voto em cada. Dá pra mudar de ideia até o envelope abrir.`:'Ainda não tem categoria aberta. Deixa essa página aqui que ela avisa quando abrir.';
+    pinta('capa',`<div class="capa"><svg viewBox="1040 60 660 960" aria-hidden="true">${COVER.trophy}</svg><p class="m y">Missão China 2026</p><h1>Melhores<br>do Ano</h1><p>${tx}</p><button class="go" data-ir="${l.length?(vivo&&aberta(st,vivo)&&!(vivo in V)?vivo:proxima('')||'lista'):'lista'}">${fim?'Ver resultado':l.length?n?'Continuar votando':'Começar a votar':'Ver as categorias'}</button></div>`);return;
+  }
+  if(tela==='lista'){
+    pinta('lista',`<h1 class="tit">Categorias</h1><div class="lista">${AW.map(a=>{const w=levou(a.id),ab=aberta(st,a.id),meu=a.id in V?nm(noms(a.id)[V[a.id]]):'';return `<button class="li" data-ir="${a.id}">${troph(a.id,1)}<span><b>${esc(a.name)}</b><small>${w?'Levou: '+esc(nm(w)):meu?'Teu voto: '+esc(meu):ab?'Falta votar':st.fim[a.id]?'Encerrada':'Ainda não abriu'}</small></span><i>${ab?a.id in V?'Mudar':'Votar':''}</i></button>`}).join('')}</div>`);return;
+  }
+  const id=tela,a=A[id],ab=aberta(st,id),w=st.res[id],q=id==='dize';
+  const av=w?(V[id]===w.i?'Teu voto levou o troféu.':`Quem levou: ${esc(nm(levou(id)))}.`):!ab?st.fim[id]?'Urna fechada. Olha pro telão.':'Essa ainda não abriu.':id in pend?'Enviando teu voto…':id in V?'Voto registrado. Dá pra mudar até o envelope abrir.':'';
+  pinta(id,`<div class="cab"><div><p class="m y">${esc(a.kind)}</p><h1>${esc(a.name)}</h1></div>${troph(id,1)}${call(id)?`<p class="call">${esc(call(id))}</p>`:''}</div><div class="ops">${noms(id).map((x,i)=>x?`<button class="op ${q?'q':''} ${w?.i===i?'levou':''}" data-v="${i}" aria-pressed="${V[id]===i}" ${ab?'':'disabled'}>${q?'':`<span class="f">${photo(x)?`<img src="${thumb(x)}" alt="" loading="lazy">`:fig(face(x))}</span>`}<span class="t"><strong>${esc(nm(x))}</strong>${jk(x)?`<span class="j">${esc(jk(x))}</span>`:''}<span class="s">${w?.i===i?'Teu voto. Levou!':'Teu voto'}</span></span></button>`:'').join('')}</div><p class="av m" role="status">${av}</p>`,
+    t=>t.querySelectorAll('img').forEach(m=>m.onerror=()=>{m.outerHTML=fig(face(noms(id)[+m.closest('[data-v]').dataset.v]))}));
+  const p=proxima(id);$('#pe').hidden=false;const b=$('#bProx');
+  b.dataset.ir=p||'lista';b.textContent=p?id in V||!ab?'Próxima categoria':'Pular essa':n===tot?'Votei em tudo':'Ver as categorias';b.classList.toggle('vaz',!(id in V)&&ab);
+}
+function vai(k){tela=k;desenha()}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]'),i=e.target.closest('[data-ir]');if(v)vota(tela,+v.dataset.v);else if(i)vai(i.dataset.ir)});
+let volta='lista';
+$('#bLista').onclick=()=>{if(tela==='lista')vai(volta==='lista'?'capa':volta);else{volta=tela;vai('lista')}};
+$('#vivo').onclick=()=>vai(naTela(st));
+
+async function puxa(){
+  const o=await ler();if(o.erro)throw Error(o.erro);
+  const antes=visto;st=o.st;S.txt=o.txt||{};
+  if(ep!==st.ep){if(ep)avisa('A votação recomeçou do zero.');troca(st.ep)}
+  /* no modo "junto com o telão" o celular acompanha sozinho */
+  const v=naTela(st);if(v!==antes){visto=v||'';if(v&&st.modo==='telao'&&aberta(st,v))tela=v}
+  desenha();manda();
+}
+MA.conteudo().then(()=>laco(puxa,4500),()=>{$('#tela').innerHTML='<p style="padding-top:40px">Não carregou. Recarrega a página.</p>'});
+setTimeout(()=>{if(!st&&$('#tela').textContent.startsWith('Carregando'))$('#tela').innerHTML='<p style="padding-top:40px">Tá demorando mais que o normal. Continuo tentando…</p>'},12000);
+}
+</script>
+</body>
+</html>

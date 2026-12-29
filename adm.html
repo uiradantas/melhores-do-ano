@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adm: Melhores do Ano</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Space+Mono&display=swap">
+<style>
+:root{--n:#0A1A4F;--c:#FAF6E4;--b:#0033CC;--y:#F6C102;--g:#037A33;--k:#262626;--l:#CFC7A8;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#F7F3E3;color:var(--k);color-scheme:light;font:400 16px/1.45 Archivo,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+header{background:var(--n);color:var(--c);padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:19px;font-weight:600;flex:1 1 auto;letter-spacing:-.01em}header a{color:var(--c);min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:15px}
+.bt{min-height:48px;border:1px solid #A89F7C;background:#fff;border-radius:4px;padding:0 16px;font-weight:600;font-size:15px}.bt:hover{background:#EFE7C8}
+.bt.p{background:var(--b);border-color:var(--b);color:#fff}.bt.p:hover{background:#0029A3}.bt:disabled{opacity:.45;cursor:default}
+input,textarea,select{width:100%;min-height:46px;border:1px solid #A89F7C;background:#fff;border-radius:4px;padding:9px 11px}
+#login{max-width:420px;margin:12vh auto;padding:0 20px;display:grid;gap:14px}#login h2{font-size:32px;letter-spacing:-.03em;line-height:1.05}
+.err{color:#B00000;font-weight:600;min-height:22px}
+#painel{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);max-width:1180px;margin:0 auto}
+/* controle */
+#ctl{padding:20px;position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto}
+.agora{background:var(--n);color:var(--c);border-radius:6px;padding:18px;display:grid;gap:12px}
+.agora .m{font:400 14px/1.4 var(--mono);color:var(--y)}
+#tAgora{font-size:26px;line-height:1.08;letter-spacing:-.03em;font-weight:700}
+#av1{background:var(--y);color:var(--k);border:0;border-radius:4px;min-height:84px;font-size:22px;font-weight:700;line-height:1.15;padding:10px 16px;width:100%}
+#av1:hover{background:#FFD53D}#av1:disabled{opacity:.5}
+#av1 small{display:block;font-weight:400;font-size:15px}
+.par{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.agora .bt{background:#17338F;border-color:#3A4E94;color:var(--c)}.agora .bt:hover{background:#2446B5}.agora select{background:#17338F;border-color:#3A4E94;color:var(--c);min-height:48px}
+#alerta{background:#FFE1DC;border-radius:4px;padding:12px;color:var(--k);font-weight:600}
+.sec{padding:20px 0 0}.sec h2,#cats>h2{font-size:18px;margin-bottom:10px;letter-spacing:-.01em}
+.seg{display:grid;gap:6px}.seg label{display:flex;gap:10px;align-items:center;min-height:48px;border:1px solid var(--l);background:#fff;border-radius:4px;padding:8px 12px;cursor:pointer;line-height:1.25}
+.seg input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--b)}.seg small{display:block;color:#5A5440;font-size:14px}.seg label:has(:checked){border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+.num{font-size:15px;margin-top:10px}
+/* categorias */
+#cats{padding:20px;border-left:1px solid var(--l)}
+#cats h3{font-size:15px;margin:22px 0 4px;color:#5A5440;font-weight:600}
+details{border-top:1px solid var(--l)}
+summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;cursor:pointer;list-style:none;min-height:60px}summary::-webkit-details-marker{display:none}
+summary svg{width:44px;height:44px}summary b{display:block;line-height:1.2}summary small{color:#5A5440;font-size:14px}
+summary i{font:400 14px var(--mono);text-align:right}
+.atual summary b::after{content:'no telão';background:var(--y);font-size:13px;font-weight:600;padding:2px 7px;margin-left:8px;border-radius:3px;white-space:nowrap}
+.cx{padding:4px 0 22px;display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 10px;align-items:center;min-height:44px;cursor:pointer}
+.bar input{width:20px;height:20px;min-height:0;accent-color:var(--b)}
+.bar .tr{grid-column:2/4;height:8px;background:#E6DDBE;border-radius:2px;overflow:hidden}.bar .tr u{display:block;height:100%;background:var(--b);transition:width .4s}
+.bar .nv{font:400 15px var(--mono)}
+.ed{display:grid;gap:8px}.ed label{font-size:14px;font-weight:600}
+.lin{display:flex;gap:8px;flex-wrap:wrap}
+.fim{border-top:1px solid var(--l);margin-top:28px;padding-top:18px;display:grid;gap:10px;justify-items:start}
+#av{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--k);color:#fff;padding:12px 18px;border-radius:4px;font-weight:600;z-index:9;max-width:calc(100vw - 40px)}
+@media(max-width:860px){#painel{grid-template-columns:minmax(0,1fr)}#ctl{position:static;max-height:none;padding-bottom:0}#cats{border-left:0}
+  .agora{position:relative}}
+</style>
+</head>
+<body>
+<header><h1>Adm: Melhores do Ano</h1><a href="telao.html" target="_blank">Abrir o telão</a><a href="./" target="_blank">Ver a votação</a></header>
+<form id="login" hidden><h2 id="lT"></h2><p id="lP"></p><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required minlength="4"><p class="err" id="lE" role="alert"></p><button class="bt p" id="lB"></button></form>
+<p id="carr" style="padding:20px">Carregando…</p>
+<div id="painel" hidden>
+  <section id="ctl">
+    <div class="agora"><p class="m" id="pos"></p><p id="tAgora"></p><div id="alerta" hidden></div>
+      <button id="av1"></button>
+      <div class="par"><button class="bt" id="vo1">Voltar</button><select id="pula" aria-label="Ir direto pra uma tela"></select></div></div>
+    <div class="sec"><h2>Votação</h2><div class="seg" id="modo">
+      <label><input type="radio" name="modo" value="todas"><span>Todas abertas<small>Cada uma fecha quando o envelope aparece no telão.</small></span></label>
+      <label><input type="radio" name="modo" value="telao"><span>Só a que está no telão<small>O celular acompanha a cerimônia.</small></span></label>
+      <label><input type="radio" name="modo" value="fechada"><span>Fechada<small>Ninguém vota em nada.</small></span></label></div>
+      <p class="num" id="gente"></p>
+      <div class="lin" style="margin-top:10px"><button class="bt" id="copia">Copiar link da votação</button></div></div>
+  </section>
+  <section id="cats"><h2>Categorias</h2><p>Só quem está logado aqui vê os votos. Se der empate, marca quem leva.</p><div id="lista"></div>
+    <div class="fim"><h2>Zerar</h2><p>Apaga todos os votos e vencedores e volta pra abertura. Os textos ficam. Usa depois do ensaio.</p><button class="bt" id="zera">Zerar votos e resultados</button></div></section>
+</div>
+<div id="av" role="status" hidden></div>
+<script src="pecas.js"></script>
+<script src="base.js"></script>
+<script>
+{
+const {$,esc,AW,A,BLOCKS,S,noms,call,nm,troph,telas,store,ler,enviar,laco,naTela}=MA;
+let adm=store.get('ma_adm'),D=null,L=[],ocup=0,parar=null;
+const canal=typeof BroadcastChannel==='function'?new BroadcastChannel('ma'):null;
+let tA;const avisa=t=>{$('#av').textContent=t;$('#av').hidden=false;clearTimeout(tA);tA=setTimeout(()=>$('#av').hidden=true,4000)};
+
+/* ---------- entrada ---------- */
+async function login(){
+  $('#painel').hidden=true;$('#carr').hidden=false;$('#carr').textContent='Carregando…';let r;
+  try{r=await enviar({op:'senhaExiste'});if(r.erro)throw 0}catch{$('#carr').textContent='Sem conexão com a apuração. Tentando de novo…';setTimeout(login,3000);return}
+  const nova=!r.existe;$('#carr').hidden=true;$('#login').hidden=false;
+  $('#lT').textContent=nova?'Cria a senha do adm':'Entrar no adm';$('#lP').textContent=nova?'É o primeiro acesso. Guarda bem, porque não tem como recuperar.':'';$('#lB').textContent=nova?'Criar senha e entrar':'Entrar';$('#senha').autocomplete=nova?'new-password':'current-password';
+  $('#login').onsubmit=async e=>{e.preventDefault();$('#lE').textContent='';$('#lB').disabled=true;
+    try{const x=await enviar({op:nova?'criarSenha':'login',senha:$('#senha').value});if(x.erro)$('#lE').textContent=x.erro;else{adm=x.adm;store.set('ma_adm',adm);$('#senha').value='';$('#login').hidden=true;$('#carr').hidden=false;entra()}}
+    catch{$('#lE').textContent='Sem conexão. Tenta de novo.'}$('#lB').disabled=false};
+}
+function sai(){store.del('ma_adm');adm=null;login()}
+let roda=null;function entra(){if(roda)roda();else roda=laco(puxa,2500)}
+async function puxa(){if(!adm)return;const o=await ler({adm});if(o.erro==='sessao'){sai();return}if(o.erro)throw Error(o.erro);if(ocup)return;D=o;S.txt=o.txt||{};pinta()}
+async function op(o,x={}){
+  ocup++;let r=null;
+  try{r=await enviar({op:o,adm,...x});if(r.erro==='sessao'){sai();r=null}else if(r.erro){avisa(r.erro)}else canal?.postMessage('mudou')}catch{avisa('Sem conexão. Tenta de novo.')}
+  ocup--;await puxa().catch(()=>{});return r;
+}
+
+/* ---------- controle do telão ---------- */
+const acha=()=>Math.max(0,L.findIndex(t=>t.id===D.st.s));
+const depois=()=>{const i=acha(),t=L[i],p=D.st.p;return p+1<t.n?{i,p:p+1}:L[i+1]?{i:i+1,p:0}:null};
+const antes=()=>{const i=acha(),p=D.st.p;return p?{i,p:0}:i?{i:i-1,p:L[i-1].id.endsWith('-galeria')?L[i-1].n-1:0}:null};
+const nome=x=>{const t=L[x.i];return t.id==='abertura'?x.p?'Abertura':'Espera, com o QR code':t.id.endsWith('-envelope')&&x.p?'Abrir o envelope':t.id.endsWith('-galeria')&&t.n>1?`${t.label} (${x.p+1} de ${t.n})`:t.label};
+let indo=false;
+async function ir(x){if(!x||indo)return;indo=true;pinta();const s=L[x.i].id;D.st.s=s;const era=D.st.p;D.st.p=x.p;if(s.endsWith('-envelope')&&x.p)D.st.p=era;pinta();await op('ir',{s,p:x.p});indo=false;pinta()}
+$('#av1').onclick=()=>ir(depois());$('#vo1').onclick=()=>ir(antes());
+$('#pula').onchange=e=>{const i=L.findIndex(t=>t.id===e.target.value);e.target.blur();if(i>=0)ir({i,p:0})};
+document.addEventListener('keydown',e=>{if($('#painel').hidden||e.target.closest('input,textarea,select,button,summary'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();ir(depois())}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();ir(antes())}});
+$('#modo').onchange=e=>{D.st.modo=e.target.value;op('modo',{modo:e.target.value})};
+$('#copia').onclick=async()=>{const u=new URL('./',location.href).href;try{await navigator.clipboard.writeText(u);avisa('Link copiado.')}catch{avisa(u)}};
+let certeza;$('#zera').onclick=async e=>{const b=e.currentTarget;if(!certeza){b.textContent='Toca de novo pra zerar tudo';certeza=setTimeout(()=>{certeza=0;b.textContent='Zerar votos e resultados'},4000);return}clearTimeout(certeza);certeza=0;b.textContent='Zerar votos e resultados';if((await op('zerar'))?.ok)avisa('Zerado. Tudo pronto pra começar.')};
+
+/* ---------- pintura ---------- */
+const troca=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
+const plural=(n,a,b)=>n+' '+(n===1?a:b);
+function pinta(){
+  if(!D)return;$('#carr').hidden=true;$('#login').hidden=true;$('#painel').hidden=false;
+  const n=L.length;L=telas();if(n!==L.length)$('#pula').innerHTML='<option value="">Ir pra…</option>'+L.map(t=>`<option value="${t.id}">${esc(t.label)}</option>`).join('');
+  if(document.activeElement!==$('#pula'))$('#pula').value='';
+  const i=acha(),d=depois(),id=naTela(D.st),l=id&&D.lider[id],env=L[i].id.endsWith('-envelope');
+  $('#pos').textContent=`No telão, ${i+1} de ${L.length}`;$('#tAgora').textContent=nome({i,p:D.st.p});
+  const falta=env&&!D.st.p&&l.i===null;$('#alerta').hidden=!falta;
+  if(falta)$('#alerta').textContent=(l.empate.length?'Deu empate entre '+l.empate.map(k=>nm(noms(id)[k])).join(' e ')+'.':'Ninguém votou nessa.')+' Marca na lista quem leva.';
+  troca($('#av1'),d?`${d.p&&env?'Abrir o envelope':'Avançar'}<small>${env&&!D.st.p&&l.i!==null?'Vai dar '+esc(nm(noms(id)[l.i])):'A seguir: '+esc(nome(d))}</small>`:'Fim do programa');
+  $('#av1').disabled=!d||falta||indo;$('#vo1').disabled=!antes()||indo;
+  document.querySelectorAll('[name=modo]').forEach(r=>r.checked=r.value===D.st.modo);
+  $('#gente').textContent=D.gente?plural(D.gente,'pessoa votou até agora.','pessoas votaram até agora.'):'Ninguém votou ainda.';
+  AW.forEach(a=>{
+    const e=$('#d-'+a.id),k=D.lider[a.id],r=D.st.res[a.id],fim=D.st.fim[a.id],c=D.t[a.id],tot=D.n[a.id],mx=Math.max(1,...Object.values(c));
+    e.classList.toggle('atual',id===a.id);
+    troca(e.querySelector('summary small'),r?'Levou: '+esc(nm(noms(a.id)[r.i])):k.mao?'Escolhido na mão: '+esc(nm(noms(a.id)[k.i])):k.empate.length?'Empate':k.i!==null?'Na frente: '+esc(nm(noms(a.id)[k.i])):'Sem votos');
+    troca(e.querySelector('summary i'),plural(tot,'voto','votos'));
+    if(!e.open)return;
+    troca(e.querySelector('.vt'),noms(a.id).map((x,j)=>x?`<label class="bar"><input type="radio" name="m-${a.id}" value="${j}"><span>${esc(nm(x))}</span><span class="nv">${c[j]||0}</span><span class="tr"><u style="width:${(c[j]||0)/mx*100}%"></u></span></label>`:'').join('')+`<label class="bar"><input type="radio" name="m-${a.id}" value=""><span>Deixar o voto decidir</span></label>`);
+    e.querySelectorAll('.vt input').forEach(x=>x.checked=k.mao?+x.value===k.i&&x.value!=='':x.value==='');
+    const b=e.querySelector('.urna');b.textContent=fim?'Reabrir a votação':'Fechar a votação';b.dataset.op=fim?'reabrir':'fechar';
+    const ed=e.querySelector('.ed');if(!ed.contains(document.activeElement)&&!ed.dataset.mexeu){const h=JSON.stringify([noms(a.id),call(a.id)]);if(ed._h!==h){ed._h=h;ed.querySelector('.ns').innerHTML=noms(a.id).map((x,j)=>`<input type="text" maxlength="120" value="${esc(x)}" aria-label="Indicado ${j+1}" placeholder="Nome | a piada">`).join('');ed.querySelector('textarea').value=call(a.id)}}
+  });
+}
+function monta(){
+  $('#lista').innerHTML=BLOCKS.map((b,i)=>`<h3>${b}</h3>`+AW.filter(a=>a.b===i).map(a=>`<details id="d-${a.id}" data-id="${a.id}"><summary>${troph(a.id,0)}<span><b>${esc(a.name)}</b><small></small></span><i></i></summary><div class="cx"><div class="vt"></div><div class="lin"><button class="bt urna"></button></div><div class="ed"><label>Indicados (nome | piada)</label><div class="ns ed"></div><label for="c-${a.id}">Chamada do apresentador</label><textarea id="c-${a.id}" rows="3" maxlength="220"></textarea><div class="lin"><button class="bt p salva">Salvar textos</button><button class="bt mais">Mais um indicado</button></div></div></div></details>`).join('')).join('');
+  const box=$('#lista');
+  box.addEventListener('toggle',()=>pinta(),true);
+  box.addEventListener('input',e=>{const d=e.target.closest('.cx>.ed');if(d)d.dataset.mexeu=1});
+  box.addEventListener('change',e=>{if(e.target.name?.startsWith('m-'))op('escolher',{id:e.target.closest('details').dataset.id,i:e.target.value===''?null:+e.target.value})});
+  box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('details'),id=d.dataset.id,ed=d.querySelector('.cx>.ed');
+    if(b.classList.contains('urna'))op(b.dataset.op,{id});
+    if(b.classList.contains('mais')){const ns=ed.querySelector('.ns');if(ns.children.length>5){avisa('No máximo seis.');return}ns.insertAdjacentHTML('beforeend',`<input type="text" maxlength="120" aria-label="Indicado ${ns.children.length+1}" placeholder="Nome | a piada">`);ed.dataset.mexeu=1;ns.lastElementChild.focus()}
+    if(b.classList.contains('salva')){b.disabled=true;const r=await op('texto',{id,noms:[...ed.querySelectorAll('.ns input')].map(x=>x.value.trim()),call:ed.querySelector('textarea').value.trim()});b.disabled=false;if(r?.ok){delete ed.dataset.mexeu;ed._h='';avisa('Texto salvo no telão e na votação.');b.blur();pinta()}}
+  });
+}
+if(canal)canal.onmessage=()=>adm&&puxa().catch(()=>{});
+MA.conteudo().then(()=>{L=telas();$('#pula').innerHTML='<option value="">Ir pra…</option>'+L.map(t=>`<option value="${t.id}">${esc(t.label)}</option>`).join('');monta();adm?entra():login()},()=>{$('#carr').textContent='Não consegui carregar. Recarrega a página.'});
+}
+</script>
+</body>
+</html>
